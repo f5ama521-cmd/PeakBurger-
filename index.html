@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peak Burger </title>
+    <!-- Google Fonts for Apple-like Arabic Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- APPLE DESIGN SYSTEM VARIABLES (LIGHT THEME) --- */
+        :root {
+            --apple-bg: #ffffff;
+            --apple-bg-secondary: #f5f5f7;
+            --apple-bg-tertiary: #fbfbfd;
+            --apple-text: #1d1d1f;
+            --apple-text-secondary: #86868b;
+            --apple-text-tertiary: #6e6e73;
+            --apple-blue: #0071e3;
+            --apple-blue-hover: #0077ed;
+            --apple-border: rgba(0, 0, 0, 0.08);
+            --apple-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            --apple-card-shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --apple-transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --peak-red: #e3001b; /* اللون الأحمر الجريء لشعار البرجر والقمة */
+            --peak-red-hover: #f50020;
+        }
+
+        /* --- CSS RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--apple-bg);
+            color: var(--apple-text);
+            overflow-x: hidden;
+        }
+
+        /* --- MINIMALIST SCROLLBAR --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--apple-bg-secondary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d2d2d7;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--apple-text-secondary);
+        }
+
+        /* --- NAVIGATION BAR --- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--apple-border);
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            transition: var(--apple-transition);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--apple-text);
+            font-weight: 900;
+            font-size: 1.35rem;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-brand span {
+            color: var(--peak-red);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--apple-text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--apple-transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--apple-text);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-trigger {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--apple-text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--apple-transition);
+            padding: 6px;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -2px;
+            left: -4px;
+            background: var(--peak-red);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: bold;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: scale(0);
+            transition: var(--apple-transition);
+        }
+
+        .cart-badge.active {
+            transform: scale(1);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: radial-gradient(circle at bottom, #ffffff 0%, var(--apple-bg-secondary) 100%);
+            padding: 80px 24px 100px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--apple-border);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(227, 0, 27, 0.08);
+            padding: 6px 16px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--peak-red);
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--apple-text);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+        }
+
+        .hero h1 span {
+            color: var(--peak-red);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--apple-text-secondary);
+            max-width: 550px;
+            margin: 0 auto 40px auto;
+            line-height: 1.6;
+            font-weight: 350;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: var(--apple-text);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 99px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: var(--apple-transition);
+            border: 1px solid transparent;
+        }
+
+        .btn-primary:hover {
+            background: var(--peak-red);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(0,0,0,0.04);
+            color: var(--apple-text);
+            padding: 14px 32px;
+            border-radius: 99px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: var(--apple-transition);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0,0,0,0.08);
+        }
+
+        /* --- CAROUSEL SECTION --- */
+        .carousel-section {
+            padding: 80px 40px;
+            background: #ffffff;
+        }
+
+        .section-header {
+            max-width: 1200px;
+            margin: 0 auto 40px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--apple-text);
+        }
+
+        .section-title p {
+            color: var(--apple-text-secondary);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .carousel-controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        .carousel-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--apple-bg-secondary);
+            border: 1px solid var(--apple-border);
+            color: var(--apple-text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--apple-transition);
+        }
+
+        .carousel-btn:hover {
+            background: #e8e8ed;
+        }
+
+        .carousel-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 10px 0 30px 0;
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-card {
+            min-width: 320px;
+            width: 320px;
+            background: var(--apple-bg-tertiary);
+            border-radius: 28px;
+            overflow: hidden;
+            scroll-snap-align: start;
+            border: 1px solid var(--apple-border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--apple-transition);
+        }
+
+        .carousel-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--apple-card-shadow-hover);
+            border-color: rgba(227, 0, 27, 0.2);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .carousel-card:hover .card-img {
+            transform: scale(1.06);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--peak-red);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .card-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--apple-text);
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: 0.8rem;
+            color: var(--apple-text-secondary);
+            line-height: 1.5;
+            margin-bottom: 20px;
+            height: 36px;
+            overflow: hidden;
+            display: -webkit-box;
+            
+            -webkit-box-orient: vertical;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .card-price {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--apple-text);
+        }
+
+        .card-price span {
+            font-size: 0.75rem;
+            color: var(--apple-text-secondary);
+            font-weight: 500;
+        }
+
+        .btn-add-cart {
+            background: var(--apple-text);
+            color: var(--apple-bg);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--apple-transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--peak-red);
+            color: white;
+        }
+
+        /* --- MAIN MENU SECTION --- */
+        .menu-section {
+            padding: 100px 40px;
+            background: var(--apple-bg-secondary);
+            border-top: 1px solid var(--apple-border);
+        }
+
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 8px;
+            margin-bottom: 48px;
+        }
+
+        .tabs-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            background: rgba(0, 0, 0, 0.04);
+            border: none;
+            color: var(--apple-text-secondary);
+            padding: 10px 24px;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--apple-transition);
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background: rgba(0, 0, 0, 0.08);
+            color: var(--apple-text);
+        }
+
+        .tab-btn.active {
+            background: var(--apple-text);
+            color: var(--apple-bg);
+            font-weight: 600;
+        }
+
+        .menu-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            transition: var(--apple-transition);
+        }
+
+        .menu-item-card {
+            background: var(--apple-bg);
+            border-radius: 24px;
+            padding: 16px;
+            border: 1px solid var(--apple-border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--apple-transition);
+        }
+
+        .menu-item-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--apple-card-shadow);
+            border-color: rgba(227, 0, 27, 0.15);
+        }
+
+        .item-img-container {
+            height: 180px;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .item-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--apple-transition);
+        }
+
+        .menu-item-card:hover .item-img {
+            transform: scale(1.05);
+        }
+
+        .item-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--apple-text);
+            margin-bottom: 4px;
+        }
+
+        .item-desc {
+            font-size: 0.75rem;
+            color: var(--apple-text-secondary);
+            line-height: 1.5;
+            margin-bottom: 16px;
+            height: 32px;
+            overflow: hidden;
+            display: -webkit-box;
+            
+            -webkit-box-orient: vertical;
+        }
+
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid rgba(0,0,0,0.03);
+        }
+
+        /* --- CART PANEL (Apple Drawer Style) --- */
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: 420px;
+            background: var(--apple-bg);
+            box-shadow: -10px 0 40px rgba(0,0,0,0.15);
+            z-index: 150;
+            transform: translateX(-100%);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-panel.open {
+            transform: translateX(0);
+        }
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(4px);
+            z-index: 140;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cart-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--apple-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-cart {
+            background: var(--apple-bg-secondary);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--apple-transition);
+        }
+
+        .close-cart:hover {
+            background: #e8e8ed;
+        }
+
+        .cart-items-wrapper {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .cart-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            color: var(--apple-text-secondary);
+        }
+
+        .cart-empty i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: #d2d2d7;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--apple-border);
+        }
+
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--apple-text);
+        }
+
+        .cart-qty-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--apple-bg-secondary);
+            border: 1px solid var(--apple-border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .cart-footer {
+            padding: 24px;
+            background: var(--apple-bg-secondary);
+            border-top: 1px solid var(--apple-border);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .total-label {
+            font-size: 0.9rem;
+            color: var(--apple-text-secondary);
+            font-weight: 600;
+        }
+
+        .total-val {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--apple-text);
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background: #25d366; /* WhatsApp brand color */
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+            transition: var(--apple-transition);
+        }
+
+        .btn-checkout:hover {
+            background: #20ba59;
+            transform: translateY(-2px);
+        }
+
+        /* --- FLOATING CART BUTTON --- */
+        .floating-cart {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background: var(--apple-text);
+            color: var(--apple-bg);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+            z-index: 120;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--apple-transition);
+        }
+
+        .floating-cart.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .floating-badge {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            background: var(--peak-red);
+            color: white;
+            font-size: 0.65rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* --- TOAST NOTIFICATIONS --- */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: var(--apple-text);
+            color: var(--apple-bg);
+            padding: 14px 24px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            z-index: 200;
+            transition: var(--apple-transition);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--apple-bg-secondary);
+            padding: 80px 40px 40px 40px;
+            border-top: 1px solid var(--apple-border);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .footer-logo span {
+            color: var(--peak-red);
+        }
+
+        .footer-info {
+            font-size: 0.85rem;
+            color: var(--apple-text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--apple-bg);
+            border: 1px solid var(--apple-border);
+            color: var(--apple-text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            text-decoration: none;
+            transition: var(--apple-transition);
+        }
+
+        .social-icon:hover {
+            color: #e1306c;
+            transform: translateY(-2px);
+            box-shadow: var(--apple-card-shadow);
+        }
+
+        .social-icon.whatsapp:hover {
+            color: #25d366;
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: var(--apple-text-secondary);
+            border-top: 1px solid var(--apple-border);
+            padding-top: 32px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* --- RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.25rem;
+                letter-spacing: -0.8px;
+            }
+            .hero p {
+                font-size: 0.95rem;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            .carousel-section {
+                padding: 60px 20px;
+            }
+            .menu-section {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <nav>
+        <a href="#" class="nav-brand">
+            PEAK <span>BURGER</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#special-offers">الأكثر مبيعاً</a></li>
+            <li><a href="#menu-section">القائمة الكاملة</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="cart-trigger" onclick="toggleCart()">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="nav-cart-badge">0</span>
+            </button>
+            <a href="https://wa.me/201111183094" target="_blank" class="instagram-top" style="color: #25d366; font-size: 1.2rem;">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <span class="hero-tag">قمة البرجر الأصيل والسمش المميز</span>
+        <h1>تذوق التفاصيل التي تصنع <span>الفرق</span></h1>
+        <p>نصنع لك السندوتش الأقوى في السويس بأعلى جودة لحوم وألذ صوصات مبتكرة. جرّب متعة المذاق الفاخر المُعد خصيصاً لمزاجك.</p>
+        <div class="hero-buttons">
+            <a href="#menu-section" class="btn-primary">استكشف المنيو</a>
+            <a href="#special-offers" class="btn-secondary">أبرز الأطباق</a>
+        </div>
+    </section>
+
+    <!-- CAROUSEL SECTION -->
+    <section class="carousel-section" id="special-offers">
+        <div class="section-header">
+            <div class="section-title">
+                <h2>إبداعات بيك المميزة</h2>
+                <p>مجموعة مختارة ومحبوبة جداً من زبائننا الكرام</p>
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-btn" onclick="scrollCarousel(-1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <button class="carousel-btn" onclick="scrollCarousel(1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="carousel-wrapper">
+            <div class="carousel-container" id="featured-carousel">
+                <!-- Slide cards generated dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL MENU SECTION -->
+    <section class="menu-section" id="menu-section">
+        <div class="section-header" style="justify-content: center; text-align: center; margin-bottom: 24px;">
+            <div class="section-title">
+                <h2>المنيو الكامل والمنوع</h2>
+                <p>كل خيارات البرجر، الإضافات اللذيذة، والحلويات والمشروبات مع صورها الفاخرة</p>
+            </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="switchTab('smash', this)">سمش برجر (لحم)</button>
+            <button class="tab-btn" onclick="switchTab('beef', this)">بيف برجر</button>
+            <button class="tab-btn" onclick="switchTab('chicken', this)">تشكن برجر</button>
+            <button class="tab-btn" onclick="switchTab('crispy', this)">تشكن كريسبي</button>
+            <button class="tab-btn" onclick="switchTab('peak-cup', this)">بيك كب / إضافات</button>
+            <button class="tab-btn" onclick="switchTab('drinks', this)">المشروبات والعصائر</button>
+            <button class="tab-btn" onclick="switchTab('sweets', this)">الوافل والحلويات</button>
+        </div>
+
+        <!-- Menu Items Grid -->
+        <div class="menu-grid" id="menu-items-grid">
+            <!-- Dynamic elements injected via JS -->
+        </div>
+    </section>
+
+    <!-- CART PANEL (Apple Tray) -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h2>
+                <i class="fa-solid fa-bag-shopping"></i>
+                حقيبة طلباتك
+            </h2>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="cart-items-wrapper" id="cart-items-container">
+            <!-- Cart items populated via JS -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-row">
+                <span class="total-label">الحساب الإجمالي</span>
+                <span class="total-val" id="cart-total-price">0 ج.م</span>
+            </div>
+            <button class="btn-checkout" onclick="sendToWhatsapp()">
+                <i class="fa-brands fa-whatsapp"></i>
+                إرسال الأوردر للواتساب للتجهيز
+            </button>
+        </div>
+    </div>
+
+    <!-- FLOATING CART BUTTON -->
+    <div class="floating-cart" id="floating-cart" onclick="toggleCart()">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <div class="floating-badge" id="floating-cart-badge">0</div>
+    </div>
+
+    <!-- TOAST POPUP -->
+    <div class="toast" id="toast-notif">
+        <i class="fa-solid fa-circle-check" style="color: #34c759;"></i>
+        <span id="toast-message">تمت إضافة الوجبة بنجاح!</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">PEAK <span>BURGER</span></div>
+            <div class="footer-info">
+                <p>📍 Suez: XH46+RXH, Suez Governorates, Egypt</p>
+                <p>📞 الدعم والتواصل: 01111183094</p>
+                <p>⏱ أوقات العمل: يومياً من الساعة 02:00 مساءً حتى ساعة متأخرة</p>
+            </div>
+            <div class="social-links">
+                <a href="https://wa.me/201111183094" target="_blank" class="social-icon whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" class="social-icon">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+            <div class="copyright">
+                <p>© 2026 جميع الحقوق محفوظة لـ Peak Burger. تم التصميم والبرمجة بكل دقة بأسلوب Apple الفاخر.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS FOR DYNAMIC MENU GENERATION AND CART LOGIC -->
+    <script>
+        // --- 1. DETAILED DATA COLLECTED DIRECTLY FROM THE UPLOADED MENU IMAGES ---
+        const MENU_DATA = [
+            // --- SMASH BURGER ---
+            { id: 'sb-1', name: 'كلاسيك برجر (Smash)', price: 75, category: 'smash', isFeatured: true, image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=400', desc: 'قطعة لحم سمش مشوية، خس، طماطم، بصل، خيار مخلل، مع صوص بيك المميز.' },
+            { id: 'sb-2', name: 'باربيكيو رينج (Smash)', price: 80, category: 'smash', isFeatured: true, image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&q=80&w=400', desc: 'قطعة لحم سمش مع حلقات البصل المقرمشة، صوص الباربيكيو الغني وشيدر سايحة.' },
+            { id: 'sb-3', name: 'ميكسيكانو (Smash)', price: 85, category: 'smash', isFeatured: false, image: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&q=80&w=400', desc: 'قطعة لحم سمش، هالبينو حار، صوص تشيلي حار، وجبنة شيدر مكسيكية ذائبة.' },
+            { id: 'sb-4', name: 'مشروم رانش (Smash)', price: 90, category: 'smash', isFeatured: true, image: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&q=80&w=400', desc: 'قطعة لحم سمش غنية بالمشروم الطازج السوتيه مع صوص الرانش الغني.' },
+            { id: 'sb-5', name: 'امستردام (Smash)', price: 95, category: 'smash', isFeatured: false, image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80&w=400', desc: 'قطعة لحم سمش مع صوص تكساس اللذيذ، بصل مكرمل وجبنة هولندية فاخرة.' },
+            { id: 'sb-6', name: 'وودز برجر (Smash)', price: 95, category: 'smash', isFeatured: false, image: 'https://images.unsplash.com/photo-1525059696034-4967a8e1dca2?auto=format&fit=crop&q=80&w=400', desc: 'برجر بنكهة الغابة، مشروم متبل، بصل مشوي، جبنة موتزاريلا وخس طازج.' },
+            { id: 'sb-7', name: 'بيك برجر المميز (Smash)', price: 100, category: 'smash', isFeatured: true, image: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&q=80&w=400', desc: 'سندوتش القمة! قطعتين من اللحم السمش الفاخر، صوص بيك السري، طبقات شيدر دبل.' },
+            { id: 'sb-8', name: 'كيدز ميل (Smash)', price: 70, category: 'smash', isFeatured: false, image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=400', desc: 'سندوتش برجر صغير ومناسب للأطفال، بطاطس مقلية ذهبية وعصير.' },
+
+            // --- BEEF BURGER ---
+            { id: 'bb-1', name: 'كلاسيك بيف برجر', price: 75, category: 'beef', isFeatured: false, image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=400', desc: 'قطعة لحم مشوية سميكة على اللهب، صوص الكلاسيك، خس، طماطم وخيار مخلل.' },
+            { id: 'bb-2', name: 'باربيكيو رينج بيف', price: 80, category: 'beef', isFeatured: false, image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&q=80&w=400', desc: 'برجر لحم سميك غارق في صوص الباربيكيو المدخن مع حلقات بصل.' },
+            { id: 'bb-3', name: 'ميكسيكانو بيف برجر', price: 85, category: 'beef', isFeatured: false, image: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&q=80&w=400', desc: 'طعم حار ومميز لعشاق الفلفل الحار والجبنة والبهارات المكسيكية.' },
+            { id: 'bb-4', name: 'مشروم رانش بيف', price: 90, category: 'beef', isFeatured: false, image: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&q=80&w=400', desc: 'لحم بقري غني بقطع المشروم السوتيه المطهو مع صوص الرانش الممتع.' },
+            { id: 'bb-5', name: 'امستردام بيف برجر', price: 95, category: 'beef', isFeatured: false, image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80&w=400', desc: 'لحم بقري سميك ممزوج بالبصل المكرمل وصوص تكساس الأسطوري.' },
+            { id: 'bb-6', name: 'وودز بيف برجر', price: 95, category: 'beef', isFeatured: false, image: 'https://images.unsplash.com/photo-1525059696034-4967a8e1dca2?auto=format&fit=crop&q=80&w=400', desc: 'لحم بقري طازج مشوي يقدم مع الفطر ومزيج الجبنة الكثيفة.' },
+            { id: 'bb-7', name: 'بيك بيف برجر السوبر', price: 100, category: 'beef', isFeatured: true, image: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&q=80&w=400', desc: 'قمة البرجر البقري السوبر بوزن ضخم، خس، شيدر سايحة وصوص بيك اللذيذ.' },
+            { id: 'bb-8', name: 'كيدز ميل بيف برجر', price: 70, category: 'beef', isFeatured: false, image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=400', desc: 'سندوتش بيف برجر صغير الحجم يقدم مع بطاطس مقلية وعصير.' },
+
+            // --- CHICKEN BURGER ---
+            { id: 'cb-1', name: 'كلاسيك تشكن برجر', price: 75, category: 'chicken', isFeatured: false, image: 'https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&q=80&w=400', desc: 'صدور الدجاج المشوية بخلطتنا الفريدة مع خس، طماطم ومايونيز ناعم.' },
+            { id: 'cb-2', name: 'باربيكيو رينج تشكن', price: 80, category: 'chicken', isFeatured: false, image: 'https://images.unsplash.com/photo-1627662236973-4f8259fa2441?auto=format&fit=crop&q=80&w=400', desc: 'دجاج مشوي رائع مع صوص الباربيكيو الغني وحلقات البصل المقلية.' },
+            { id: 'cb-3', name: 'ميكسيكانو تشكن برجر', price: 85, category: 'chicken', isFeatured: false, image: 'https://images.unsplash.com/photo-1627662236973-4f8259fa2441?auto=format&fit=crop&q=80&w=400', desc: 'دجاج مشوي متبل بخلطة مكسيكية حارة ولذيذة لإشعال الحواس.' },
+            { id: 'cb-4', name: 'مشروم رانش تشكن', price: 90, category: 'chicken', isFeatured: false, image: 'https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&q=80&w=400', desc: 'دجاج مشوي شهي مع الفطر الطازج وصوص الرانش الكريمي.' },
+            { id: 'cb-5', name: 'امستردام تشكن برجر', price: 95, category: 'chicken', isFeatured: false, image: 'https://images.unsplash.com/photo-1627662236973-4f8259fa2441?auto=format&fit=crop&q=80&w=400', desc: 'دجاج مشوي مع بصل مكرمل هادئ وصوص تكساس الخرافي.' },
+            { id: 'cb-6', name: 'وودز تشكن برجر', price: 95, category: 'chicken', isFeatured: false, image: 'https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&q=80&w=400', desc: 'دجاج مغطى بالموزاريلا وصوص الفطر الدافئ.' },
+            { id: 'cb-7', name: 'بيك تشكن برجر العائلي', price: 100, category: 'chicken', isFeatured: false, image: 'https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&q=80&w=400', desc: 'دبل صدر دجاج مشوي متبل بعناية مع الشيدر والخضروات وصوص بيك السري.' },
+            { id: 'cb-8', name: 'كيدز ميل تشكن برجر', price: 70, category: 'chicken', isFeatured: false, image: 'https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&q=80&w=400', desc: 'وجبة أطفال مع سندوتش تشكن برجر لذيذ وبطاطس مقرمشة.' },
+
+            // --- CHICKEN CRISPY ---
+            { id: 'cc-1', name: 'كلاسيك تشكن كريسبي', price: 75, category: 'crispy', isFeatured: true, image: 'https://images.unsplash.com/photo-1627662236973-4f8259fa2441?auto=format&fit=crop&q=80&w=400', desc: 'صدر دجاج مقلي ومقرمش بطبقة ذهبية مقرمشة، خس، مايونيز.' },
+            { id: 'cc-2', name: 'باربيكيو رينج كريسبي', price: 80, category: 'crispy', isFeatured: false, image: 'https://images.unsplash.com/photo-1627662236973-4f8259fa2441?auto=format&fit=crop&q=80&w=400', desc: 'صدر دجاج كريسبي مع صوص الباربيكيو المدخن الفخم وحلقات بصل مقلية.' },
+            { id: 'cc-3', name: 'ميكسيكانو كريسبي برجر', price: 85, category: 'crispy', isFeatured: false, image: 'https://images.unsplash.com/photo-1627662236973-4f8259fa2441?auto=format&fit=crop&q=80&w=400', desc: 'الدجاج المقرمش بتتبيلة هالبينو وصوصات حامية تعشقها القلوب.' },
+            { id: 'cc-4', name: 'مشروم رانش كريسبي', price: 90, category: 'crispy', isFeatured: true, image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&q=80&w=400', desc: 'دجاج مقلي سوبر كريسبي مع فطر وتغطية ممتازة من الرانش الساحر.' },
+            { id: 'cc-5', name: 'امستردام كريسبي برجر', price: 95, category: 'crispy', isFeatured: false, image: 'https://images.unsplash.com/photo-1627662236973-4f8259fa2441?auto=format&fit=crop&q=80&w=400', desc: 'صدر دجاج مقلي ومقرمش مع البصل المكرمل وصوص تكساس.' },
+            { id: 'cc-6', name: 'وودز كريسبي برجر', price: 95, category: 'crispy', isFeatured: false, image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&q=80&w=400', desc: 'دجاج مقرمش للغاية يقدم مع الفطر البري الطازج والجبنة.' },
+            { id: 'cc-7', name: 'بيك كريسبي برجر الخيالي', price: 100, category: 'crispy', isFeatured: true, image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&q=80&w=400', desc: 'أضخم قطعة دجاج كريسبي مقرمشة بوزن رائع مع صوص بيك وجبن شيدر دبل.' },
+            { id: 'cc-8', name: 'كيدز ميل كريسبي برجر', price: 70, category: 'crispy', isFeatured: false, image: 'https://images.unsplash.com/photo-1627662236973-4f8259fa2441?auto=format&fit=crop&q=80&w=400', desc: 'وجبة دجاج كريسبي صغيرة للأطفال مع بطاطس لذيذة وعصير.' },
+
+            // --- PEAK CUP & EXTRAS ---
+            { id: 'pc-1', name: 'ستريتس تشنكي (Peak Cup)', price: 40, category: 'peak-cup', isFeatured: false, image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&q=80&w=400', desc: 'كوب بيك الفاخر المحضر مع قطع الدجاج الكريسبي والصوصات.' },
+            { id: 'pc-2', name: 'تشكن كرانشي (Peak Cup)', price: 40, category: 'peak-cup', isFeatured: false, image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&q=80&w=400', desc: 'أكواب بيك المليئة بقطع الدجاج المقرمش الذهبي والجبنة.' },
+            { id: 'ex-1', name: 'بصل مكرمل (إضافة)', price: 10, category: 'peak-cup', isFeatured: false, image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&q=80&w=400', desc: 'إضافة بصل مكرمل حلو لإثراء طعم البرجر الخاص بك.' },
+            { id: 'ex-2', name: 'هالبينو حار (إضافة)', price: 10, category: 'peak-cup', isFeatured: false, image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=400', desc: 'قطع فلفل الهالبينو المكسيكي الحار لمن يعشق المغامرة.' },
+            { id: 'ex-3', name: 'خيار مخلل (إضافة)', price: 10, category: 'peak-cup', isFeatured: false, image: 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&q=80&w=400', desc: 'شرائح الخيار المخلل المقرمش المحضر لدينا بعناية.' },
+            { id: 'ex-4', name: '2 أصابع موتزاريلا ستيكس', price: 20, category: 'peak-cup', isFeatured: false, image: 'https://images.unsplash.com/photo-1531749668029-2db88e4b76ce?auto=format&fit=crop&q=80&w=400', desc: 'إصبعين من أصابع جبنة الموتزاريلا الذهبية المقلية بقلبها الذائب.' },
+            { id: 'ex-5', name: '4 حلقات بصل اونيون رينجز', price: 15, category: 'peak-cup', isFeatured: false, image: 'https://images.unsplash.com/photo-1639024471283-2bc7b3c6a267?auto=format&fit=crop&q=80&w=400', desc: 'حلقات بصل مقرمشة وذهبية ممتعة جداً لتزيين الوجبة.' },
+
+            // --- DRINKS & JUICE ---
+            { id: 'dk-1', name: 'ليمون نعناع فريش', price: 10, category: 'drinks', isFeatured: false, image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=400', desc: 'عصير الليمون والنعناع الطبيعي البارد والمنعش.' },
+            { id: 'dk-2', name: 'عصير خوخ فريش', price: 10, category: 'drinks', isFeatured: false, image: 'https://images.unsplash.com/photo-1595981267035-7b04ec84a82d?auto=format&fit=crop&q=80&w=400', desc: 'عصير الخوخ المنعش الطبيعي واللذيذ.' },
+            { id: 'dk-3', name: 'عصير فراولة فريش', price: 10, category: 'drinks', isFeatured: false, image: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&q=80&w=400', desc: 'عصير الفراولة الحمراء الطازجة المغذي.' },
+            { id: 'dk-4', name: 'بلوبيري صودا المنعش', price: 20, category: 'drinks', isFeatured: true, image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=400', desc: 'مزيج الصودا الباردة الغني بحبات ونكهة البلوبيري الرائعة.' },
+            { id: 'dk-5', name: 'موهيتو بارد ومثلج', price: 25, category: 'drinks', isFeatured: false, image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=400', desc: 'الموهيتو الكلاسيكي بالنعناع والليمون مع المياه الفوارة المنعشة.' },
+            { id: 'dk-6', name: 'ميلك شيك شوكولاتة نوتيلا', price: 30, category: 'drinks', isFeatured: true, image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400', desc: 'ميلك شيك كريمي فاخر وغني بشوكولاتة النوتيلا اللذيذة والآيس كريم.' },
+            { id: 'dk-7', name: 'فرابي كراميل مثلج', price: 30, category: 'drinks', isFeatured: false, image: 'https://images.unsplash.com/photo-1596078841242-12f73dc6973f?auto=format&fit=crop&q=80&w=400', desc: 'الفرابيه الغني بالقهوة المثلجة اللذيذة مع صوص الكراميل الناعم.' },
+            { id: 'dk-8', name: 'سموزي ميكس بيري', price: 25, category: 'drinks', isFeatured: false, image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=400', desc: 'مزيج التوت البري في مشروب سموزي بارد ومجروش بالكامل.' },
+
+            // --- SWEETS ---
+            { id: 'sw-1', name: 'وافل بلجيكي نوتيلا', price: 30, category: 'sweets', isFeatured: false, image: 'https://images.unsplash.com/photo-1584776296976-62847782c213?auto=format&fit=crop&q=80&w=400', desc: 'الوافل البلجيكي التقليدي مغطى بشوكولاتة نوتيلا الكثيفة والمحبوكة.' },
+            { id: 'sw-2', name: 'وافل كاب لوتس', price: 30, category: 'sweets', isFeatured: true, image: 'https://images.unsplash.com/photo-1584776296976-62847782c213?auto=format&fit=crop&q=80&w=400', desc: 'قطع الوافل الهشة في كوب مميز مغطاة بزبدة لوتس الرائعة وفتات بسكويت لوتس.' },
+            { id: 'sw-3', name: 'وافل بلجيكي لوتس سوبر', price: 35, category: 'sweets', isFeatured: false, image: 'https://images.unsplash.com/photo-1584776296976-62847782c213?auto=format&fit=crop&q=80&w=400', desc: 'الوافل الذهبي المخبوز بعناية مغطى باللوتس الفاخر بالكامل وبسكويت بلجيكي.' },
+            { id: 'sw-4', name: 'أيس كريم 3 بولات كبير', price: 30, category: 'sweets', isFeatured: false, image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400', desc: 'ثلاث بولات من نكهاتك المفضلة (فانيليا، شوكولاتة، فراولة) بارد ومبهج لليوم.' }
+        ];
+
+        // --- 2. LOCAL DATA STORAGE & APP STATE ---
+        let cart = [];
+        let currentTab = 'smash';
+
+        // --- 3. ON DOCUMENT READY ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCarousel();
+            renderGridItems();
+            loadCartFromLocalStorage();
+        });
+
+        // --- 4. RENDER FEATURED CAROUSEL ---
+        function renderCarousel() {
+            const carousel = document.getElementById('featured-carousel');
+            carousel.innerHTML = '';
+
+            const featured = MENU_DATA.filter(item => item.isFeatured);
+
+            featured.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'carousel-card';
+                card.innerHTML = `
+                    <div class="card-img-wrapper">
+                        <img src="${item.image}" alt="${item.name}" class="card-img" loading="lazy">
+                        <span class="card-badge">الأكثر طلباً 🔥</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${item.name}</h3>
+                        <p class="card-desc">${item.desc}</p>
+                        <div class="card-footer">
+                            <span class="card-price">${item.price} <span>ج.م</span></span>
+                            <button class="btn-add-cart" onclick="addToCart('${item.name}', ${item.price}, '${item.image}')">
+                                <i class="fa-solid fa-plus"></i> إضافة للسلة
+                            </button>
+                        </div>
+                    </div>
+                `;
+                carousel.appendChild(card);
+            });
+        }
+
+        // --- 5. RENDER MENU GRID ITEMS WITH TRANSITION ---
+        function renderGridItems() {
+            const grid = document.getElementById('menu-items-grid');
+            
+            // Fade-out and slide-down transition
+            grid.style.opacity = '0';
+            grid.style.transform = 'translateY(12px)';
+
+            setTimeout(() => {
+                grid.innerHTML = '';
+                const items = MENU_DATA.filter(item => item.category === currentTab);
+
+                items.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'menu-item-card';
+                    card.innerHTML = `
+                        <div class="item-img-container">
+                            <img src="${item.image}" alt="${item.name}" class="item-img" loading="lazy">
+                        </div>
+                        <h3 class="item-title">${item.name}</h3>
+                        <p class="item-desc">${item.desc}</p>
+                        <div class="item-footer">
+                            <span class="card-price" style="font-size: 1.1rem;">${item.price} <span style="font-size:0.65rem;">ج.م</span></span>
+                            <button class="btn-add-cart" onclick="addToCart('${item.name}', ${item.price}, '${item.image}')">
+                                <i class="fa-solid fa-plus"></i> إضافة
+                            </button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                // Fade-in and slide-up transition
+                grid.style.opacity = '1';
+                grid.style.transform = 'translateY(0)';
+            }, 250);
+        }
+
+        // --- 6. SWITCH CATEGORY TAB ---
+        function switchTab(category, element) {
+            currentTab = category;
+            
+            // Uncheck active tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Set clicked tab to active
+            element.classList.add('active');
+
+            renderGridItems();
+        }
+
+        // --- 7. CAROUSEL ARROWS NAVIGATION ---
+        function scrollCarousel(direction) {
+            const container = document.getElementById('featured-carousel');
+            const scrollDistance = 344; // Card width 320px + 24px gap
+            
+            // Multiply direction by -1 to reverse layout direction for Arabic RTL
+            container.scrollBy({
+                left: direction * scrollDistance * -1,
+                behavior: 'smooth'
+            });
+        }
+
+        // --- 8. CART DRAWER SHOW/HIDE ---
+        function toggleCart() {
+            const panel = document.getElementById('cart-panel');
+            const overlay = document.getElementById('cart-overlay');
+            panel.classList.toggle('open');
+            overlay.classList.toggle('open');
+        }
+
+        // --- 9. CART SYSTEM OPERATIONS ---
+        function addToCart(name, price, image) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, image, quantity: 1 });
+            }
+            saveCart();
+            showToast(`تمت إضافة ${name} إلى حقيبتك بنجاح`);
+        }
+
+        function updateQty(name, change) {
+            const item = cart.find(item => item.name === name);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.name !== name);
+                }
+            }
+            saveCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem('peak_burger_cart_apple', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function loadCartFromLocalStorage() {
+            const stored = localStorage.getItem('peak_burger_cart_apple');
+            if (stored) {
+                try {
+                    cart = JSON.parse(stored);
+                    updateCartUI();
+                } catch(e) {
+                    cart = [];
+                }
+            }
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const navBadge = document.getElementById('nav-cart-badge');
+            const floatBadge = document.getElementById('floating-cart-badge');
+            const floatCart = document.getElementById('floating-cart');
+            const totalPriceText = document.getElementById('cart-total-price');
+
+            container.innerHTML = '';
+            let totalQty = 0;
+            let totalPrice = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fa-solid fa-mug-hot" style="font-size: 3rem; margin-bottom: 12px; color: #d2d2d7;"></i>
+                        <p style="font-weight: 700;">سلة مشترياتك خالية</p>
+                        <p style="font-size: 0.75rem; color: var(--apple-text-secondary); margin-top: 4px;">اختر وجباتك المفضلة وسنقوم بتجهيزها فوراً.</p>
+                    </div>
+                `;
+                navBadge.classList.remove('active');
+                floatCart.classList.remove('visible');
+            } else {
+                cart.forEach(item => {
+                    totalQty += item.quantity;
+                    totalPrice += (item.price * item.quantity);
+
+                    const row = document.createElement('div');
+                    row.className = 'cart-item';
+                    row.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <h4 class="cart-item-name">${item.name}</h4>
+                            <div class="cart-item-price">${item.price} ج.م</div>
+                        </div>
+                        <div class="cart-qty-control">
+                            <button class="qty-btn" onclick="updateQty('${item.name}', -1)">-</button>
+                            <span style="font-weight: 700; font-size: 0.85rem; width: 20px; text-align: center;">${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQty('${item.name}', 1)">+</button>
+                        </div>
+                    `;
+                    container.appendChild(row);
+                });
+
+                navBadge.innerText = totalQty;
+                navBadge.classList.add('active');
+
+                floatBadge.innerText = totalQty;
+                floatCart.classList.add('visible');
+            }
+
+            totalPriceText.innerText = `${totalPrice} ج.م`;
+        }
+
+        // --- 10. SHOW TOAST NOTIFICATION ---
+        function showToast(message) {
+            const toast = document.getElementById('toast-notif');
+            document.getElementById('toast-message').innerText = message;
+            
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // --- 11. FORMULATE AND SEND WHATSAPP ORDER ---
+        function sendToWhatsapp() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة! يرجى اختيار وجباتك أولاً.');
+                return;
+            }
+
+            let msgText = `*طلب جديد من موقع بيك برجر (Peak Burger)* 🍔✨\n\n`;
+            let orderTotal = 0;
+
+            cart.forEach((item, index) => {
+                const subTotal = item.price * item.quantity;
+                orderTotal += subTotal;
+                msgText += `*${index + 1}. ${item.name}*\n   الكمية: ${item.quantity} | السعر: ${item.price} ج.م | الإجمالي: ${subTotal} ج.م\n`;
+            });
+
+            msgText += `\n--------------------------------\n`;
+            msgText += `*الإجمالي الكلي للحساب:* ${orderTotal} ج.م\n`;
+            msgText += `يرجى تأكيد وتجهيز الطلب للاستلام في أسرع وقت. شكراً لكم! ❤️`;
+
+            const encodedMessage = encodeURIComponent(msgText);
+            const peakBurgerPhone = "201111183094"; // رقم تليفون مطعم Peak Burger الموجود بالمنيو
+            
+            window.open(`https://wa.me/${peakBurgerPhone}?text=${encodedMessage}`, '_blank');
+        }
+    </script>
+</body>
+</html>
